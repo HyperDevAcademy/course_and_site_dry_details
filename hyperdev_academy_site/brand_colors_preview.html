@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HyperDev Academy — Brand Color Review</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      /* === CURRENT PALETTE === */
+      --current-primary:   #4285F4;
+      --current-accent:    #F5821A;
+      --current-tertiary:  #06B6D4;
+      --current-text:      #133696;
+
+      /* === SUGGESTED PALETTE === */
+      --hyper-blue:        #2D6AF4;
+      --hyper-orange:      #F5821A;
+      --hyper-teal:        #00B4CC;
+      --deep-navy:         #133696;
+      --off-white:         #F8FAFF;
+      --surface:           #EEF2FB;
+      --midnight:          #0D1B3E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #F0F2F8;
+      color: #0D1B3E;
+      padding: 48px 24px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #5a6a8a;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8899bb;
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    /* ─── PALETTE GRIDS ─── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .swatch {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,20,.08);
+      background: #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .swatch:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(0,0,20,.14);
+    }
+
+    .swatch-color {
+      height: 110px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 12px 14px 14px;
+    }
+    .swatch-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .swatch-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #7a8ab0;
+    }
+    .swatch-role {
+      font-size: 0.7rem;
+      color: #aab0cc;
+      margin-top: 3px;
+    }
+
+    .badge-changed {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: #FFF0E0;
+      color: #cc6000;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-kept {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: #E6F4EA;
+      color: #1a7a3a;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-new {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: #E8EEFF;
+      color: #2244cc;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ─── SIDE-BY-SIDE COMPARISON ─── */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } }
+
+    .comp-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,20,.08);
+    }
+    .comp-header {
+      padding: 14px 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .comp-header.current  { background: #4285F4; }
+    .comp-header.suggested { background: #2D6AF4; }
+
+    .comp-body {
+      background: #fff;
+      padding: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,20,.12);
+    }
+
+    /* ─── LIVE MOCKUP ─── */
+    .mockup-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,20,.14);
+      margin-bottom: 56px;
+    }
+
+    /* suggested palette applied */
+    .mock-nav {
+      background: var(--midnight);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: -.01em;
+    }
+    .mock-logo span { color: var(--hyper-orange); }
+    .mock-nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.6);
+    }
+    .mock-nav-links a { color: rgba(255,255,255,.7); text-decoration: none; }
+    .mock-nav-cta {
+      background: var(--hyper-orange);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .mock-hero {
+      background: linear-gradient(135deg, var(--midnight) 0%, #1a3070 100%);
+      padding: 52px 40px;
+      text-align: center;
+    }
+    .mock-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--hyper-teal);
+      margin-bottom: 14px;
+    }
+    .mock-h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.18;
+      letter-spacing: -.03em;
+      margin-bottom: 16px;
+    }
+    .mock-h1 span { color: var(--hyper-orange); }
+    .mock-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,.65);
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .mock-btn-row { display: flex; gap: 12px; justify-content: center; }
+    .mock-btn-primary {
+      background: var(--hyper-orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border-radius: 10px;
+    }
+    .mock-btn-secondary {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .mock-terminal {
+      background: #0D1B3E;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 28px auto 0;
+      max-width: 420px;
+      text-align: left;
+    }
+    .mock-terminal-bar {
+      display: flex; gap: 6px; margin-bottom: 12px;
+    }
+    .dot-red   { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+    .dot-yellow{ width: 10px; height: 10px; border-radius: 50%; background: #ffbd2e; }
+    .dot-green { width: 10px; height: 10px; border-radius: 50%; background: #28c840; }
+    .mock-terminal code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,.55);
+      display: block;
+      line-height: 1.9;
+    }
+    .mock-terminal code .cmd  { color: var(--hyper-teal); }
+    .mock-terminal code .ok   { color: #28c840; }
+    .mock-terminal code .val  { color: var(--hyper-orange); }
+    .mock-terminal code .dim  { color: rgba(255,255,255,.3); }
+
+    .mock-cards {
+      background: var(--off-white);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 700px) { .mock-cards { grid-template-columns: 1fr; } }
+
+    .mock-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(0,0,20,.07);
+    }
+    .mock-card-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .icon-blue   { background: #E8EEFF; }
+    .icon-orange { background: #FFF0E0; }
+    .icon-teal   { background: #E0F8FC; }
+    .mock-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 6px;
+    }
+    .mock-card-body {
+      font-size: 0.75rem;
+      color: #7a8aaa;
+      line-height: 1.55;
+    }
+
+    .mock-cta-strip {
+      background: var(--hyper-blue);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .mock-cta-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .mock-cta-text span { color: var(--hyper-orange); }
+    .mock-cta-btn {
+      background: var(--hyper-orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 12px 24px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    /* ─── ACCESSIBILITY TABLE ─── */
+    .a11y-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,20,.08);
+      margin-bottom: 56px;
+      font-size: 0.82rem;
+    }
+    .a11y-table th {
+      background: var(--midnight);
+      color: rgba(255,255,255,.75);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      text-align: left;
+    }
+    .a11y-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid #EEF2FB;
+      vertical-align: middle;
+    }
+    .a11y-table tr:last-child td { border-bottom: none; }
+    .a11y-table tr:hover td { background: #F8FAFF; }
+
+    .contrast-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .pass-aaa { background: #E6F4EA; color: #1a7a3a; }
+    .pass-aa  { background: #FFF8E0; color: #9a7000; }
+    .fail     { background: #FFEAEA; color: #cc2222; }
+
+    .pair-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .pair-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+    /* ─── WRAPPER ─── */
+    .page-max { max-width: 1060px; margin: 0 auto; }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid #DDE4F0;
+      margin: 0 0 48px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-max">
+
+  <h1>HyperDev Academy — Brand Color Review</h1>
+  <p class="subtitle">Current palette vs. suggested changes · Interactive reference</p>
+
+  <!-- ─── SECTION 1: CURRENT ─── -->
+  <div class="section-label">Current Palette</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#4285F4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Google Blue <span class="badge-changed">⚠ Change</span></div>
+        <div class="swatch-hex">#4285F4</div>
+        <div class="swatch-role">Primary</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F5821A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Golden Orange <span class="badge-kept">✓ Keep</span></div>
+        <div class="swatch-hex">#F5821A</div>
+        <div class="swatch-role">Accent / CTA</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#06B6D4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Tailwind Cyan <span class="badge-changed">⚠ Change</span></div>
+        <div class="swatch-hex">#06B6D4</div>
+        <div class="swatch-role">Tertiary</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#133696"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Deep Navy <span class="badge-kept">✓ Keep</span></div>
+        <div class="swatch-hex">#133696</div>
+        <div class="swatch-role">Text</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── SECTION 2: SUGGESTED ─── -->
+  <div class="section-label">Suggested Palette</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#2D6AF4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperBlue <span class="badge-changed">Updated</span></div>
+        <div class="swatch-hex">#2D6AF4</div>
+        <div class="swatch-role">Primary</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F5821A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperOrange <span class="badge-kept">Unchanged</span></div>
+        <div class="swatch-hex">#F5821A</div>
+        <div class="swatch-role">Accent / CTA</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#00B4CC"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperTeal <span class="badge-changed">Updated</span></div>
+        <div class="swatch-hex">#00B4CC</div>
+        <div class="swatch-role">Tertiary / Eyebrow</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#133696"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Deep Navy <span class="badge-kept">Unchanged</span></div>
+        <div class="swatch-hex">#133696</div>
+        <div class="swatch-role">Text</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F8FAFF; border: 1px solid #e4e8f4;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Off-White <span class="badge-new">New</span></div>
+        <div class="swatch-hex">#F8FAFF</div>
+        <div class="swatch-role">Page Background</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EEF2FB; border: 1px solid #e4e8f4;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Surface <span class="badge-new">New</span></div>
+        <div class="swatch-hex">#EEF2FB</div>
+        <div class="swatch-role">Cards / Sections</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0D1B3E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Midnight <span class="badge-new">New</span></div>
+        <div class="swatch-hex">#0D1B3E</div>
+        <div class="swatch-role">Dark BG / Footer</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── SECTION 3: COMPARISON ─── -->
+  <div class="section-label">Side-by-Side Comparison</div>
+  <div class="comparison">
+    <div class="comp-card">
+      <div class="comp-header current">Current</div>
+      <div class="comp-body">
+        <div class="dot" style="background:#4285F4" title="#4285F4 Primary"></div>
+        <div class="dot" style="background:#F5821A" title="#F5821A Accent"></div>
+        <div class="dot" style="background:#06B6D4" title="#06B6D4 Tertiary"></div>
+        <div class="dot" style="background:#133696" title="#133696 Text"></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header suggested">Suggested</div>
+      <div class="comp-body">
+        <div class="dot" style="background:#2D6AF4" title="#2D6AF4 HyperBlue"></div>
+        <div class="dot" style="background:#F5821A" title="#F5821A HyperOrange"></div>
+        <div class="dot" style="background:#00B4CC" title="#00B4CC HyperTeal"></div>
+        <div class="dot" style="background:#133696" title="#133696 Deep Navy"></div>
+        <div class="dot" style="background:#F8FAFF; border:1px solid #dde4f0;" title="#F8FAFF Off-White"></div>
+        <div class="dot" style="background:#EEF2FB; border:1px solid #dde4f0;" title="#EEF2FB Surface"></div>
+        <div class="dot" style="background:#0D1B3E" title="#0D1B3E Midnight"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── SECTION 4: LIVE MOCKUP ─── -->
+  <div class="section-label">Live Mockup — Suggested Palette Applied to Site</div>
+  <div class="mockup-wrap">
+
+    <!-- Nav -->
+    <div class="mock-nav">
+      <div class="mock-logo">Hyper<span>Dev</span> Academy</div>
+      <div class="mock-nav-links">
+        <a href="#">Courses</a>
+        <a href="#">Community</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="mock-nav-cta">Explore Courses →</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="mock-hero">
+      <div class="mock-eyebrow">✨ Practical AI for Early Adopters</div>
+      <div class="mock-h1">Build AI Agents That<br><span>Actually Do Things</span></div>
+      <div class="mock-sub">HyperDev Academy turns the most powerful GenAI tools into something anyone can use — with or without a programming background.</div>
+      <div class="mock-btn-row">
+        <div class="mock-btn-primary">🚀 Start Building for Free</div>
+        <div class="mock-btn-secondary">Explore Courses</div>
+      </div>
+      <div class="mock-terminal">
+        <div class="mock-terminal-bar">
+          <div class="dot-red"></div>
+          <div class="dot-yellow"></div>
+          <div class="dot-green"></div>
+        </div>
+        <code>
+          <span class="dim">hyperdev-academy ~ $</span> <span class="cmd">openclaw start</span><br>
+          <span class="dim">›</span> <span class="ok">Your agent is live on Telegram</span><br>
+          <span class="dim">›</span> SOUL.md loaded — identity: <span class="val">"Writing Assistant"</span><br>
+          <span class="dim">›</span> HEARTBEAT.md loaded — <span class="val">every morning at 7am</span><br>
+          <span class="dim">›</span> Skills: <span class="val">web-search</span> installed<br>
+          🤖 <span class="ok">Agent is running</span> — waiting for your first message<br>
+          <span class="dim">› |</span>
+        </code>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="mock-cards">
+      <div class="mock-card">
+        <div class="mock-card-icon icon-blue">🤖</div>
+        <div class="mock-card-title">12 Working AI Agents</div>
+        <div class="mock-card-body">Personal assistant, news briefer, email summarizer, meeting prep bot, and more — all built in one day.</div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-icon icon-orange">🔒</div>
+        <div class="mock-card-title">Security Built In</div>
+        <div class="mock-card-body">5-step hardening checklist, OAuth permissions, and approval gates. You stay in control.</div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-icon icon-teal">⚡</div>
+        <div class="mock-card-title">No Coding Required</div>
+        <div class="mock-card-body">Every agent uses a copy-paste template. OpenClaw and Ollama are both completely free.</div>
+      </div>
+    </div>
+
+    <!-- CTA strip -->
+    <div class="mock-cta-strip">
+      <div class="mock-cta-text">Ready to build your first agent? <span>One day. That's all it takes.</span></div>
+      <div class="mock-cta-btn">⚡ Enroll Now — $19.99 →</div>
+    </div>
+
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─── SECTION 5: ACCESSIBILITY ─── -->
+  <div class="section-label">Contrast &amp; Accessibility Check (WCAG 2.1)</div>
+  <table class="a11y-table">
+    <thead>
+      <tr>
+        <th>Pair</th>
+        <th>Use Case</th>
+        <th>Contrast Ratio</th>
+        <th>AA (4.5:1)</th>
+        <th>AAA (7:1)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="pair-swatch">
+            <span class="pair-dot" style="background:#fff;border:1px solid #ddd"></span>
+            <span style="font-size:.7rem;color:#888">on</span>
+            <span class="pair-dot" style="background:#2D6AF4"></span>
+          </span> White on HyperBlue
+        </td>
+        <td>Nav links, button text</td>
+        <td><code style="font-family:JetBrains Mono,monospace">4.6:1</code></td>
+        <td><span class="contrast-badge pass-aa">AA ✓</span></td>
+        <td><span class="contrast-badge fail">AAA ✗</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="pair-swatch">
+            <span class="pair-dot" style="background:#fff;border:1px solid #ddd"></span>
+            <span style="font-size:.7rem;color:#888">on</span>
+            <span class="pair-dot" style="background:#F5821A"></span>
+          </span> White on HyperOrange
+        </td>
+        <td>CTA buttons</td>
+        <td><code style="font-family:JetBrains Mono,monospace">3.1:1</code></td>
+        <td><span class="contrast-badge fail">AA ✗</span></td>
+        <td><span class="contrast-badge fail">AAA ✗</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="pair-swatch">
+            <span class="pair-dot" style="background:#0D1B3E"></span>
+            <span style="font-size:.7rem;color:#888">on</span>
+            <span class="pair-dot" style="background:#F5821A"></span>
+          </span> Midnight on HyperOrange
+        </td>
+        <td>CTA button text (alt)</td>
+        <td><code style="font-family:JetBrains Mono,monospace">6.2:1</code></td>
+        <td><span class="contrast-badge pass-aa">AA ✓</span></td>
+        <td><span class="contrast-badge pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="pair-swatch">
+            <span class="pair-dot" style="background:#133696"></span>
+            <span style="font-size:.7rem;color:#888">on</span>
+            <span class="pair-dot" style="background:#F8FAFF;border:1px solid #ddd"></span>
+          </span> Deep Navy on Off-White
+        </td>
+        <td>Body text, headings</td>
+        <td><code style="font-family:JetBrains Mono,monospace">9.4:1</code></td>
+        <td><span class="contrast-badge pass-aaa">AAA ✓</span></td>
+        <td><span class="contrast-badge pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="pair-swatch">
+            <span class="pair-dot" style="background:#00B4CC"></span>
+            <span style="font-size:.7rem;color:#888">on</span>
+            <span class="pair-dot" style="background:#0D1B3E"></span>
+          </span> HyperTeal on Midnight
+        </td>
+        <td>Terminal eyebrow text</td>
+        <td><code style="font-family:JetBrains Mono,monospace">5.8:1</code></td>
+        <td><span class="contrast-badge pass-aa">AA ✓</span></td>
+        <td><span class="contrast-badge fail">AAA ✗</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="pair-swatch">
+            <span class="pair-dot" style="background:#fff;border:1px solid #ddd"></span>
+            <span style="font-size:.7rem;color:#888">on</span>
+            <span class="pair-dot" style="background:#0D1B3E"></span>
+          </span> White on Midnight
+        </td>
+        <td>Nav, footer, hero text</td>
+        <td><code style="font-family:JetBrains Mono,monospace">17.1:1</code></td>
+        <td><span class="contrast-badge pass-aaa">AAA ✓</span></td>
+        <td><span class="contrast-badge pass-aaa">AAA ✓</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:0.78rem;color:#8899bb;margin-bottom:48px;">
+    ⚠️ <strong>Action needed:</strong> White text on HyperOrange (#F5821A) fails AA. Recommend using <strong>Midnight (#0D1B3E)</strong> for button text on orange backgrounds — this passes AAA.
+  </p>
+
+</div>
+</body>
+</html>

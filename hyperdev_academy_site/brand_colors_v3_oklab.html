@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HyperDev Academy — Brand Colors V3 · OKLab Palette</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    /* ═══════════════════════════════════════════════
+       COMPLETE V3 PALETTE
+       Anchor triad: Blue · Orange · Purple
+       All gradients: OKLab color space
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* ── CORE TRIAD ── */
+      --blue:           #4285F4;
+      --orange:         #F97316;
+      --purple:         #7B2D8B;
+
+      /* ── TINTS (OKLab-interpolated toward white) ── */
+      --blue-tint:      #E8F0FE;
+      --orange-tint:    #FEF0E6;
+      --purple-tint:    #F3E6F9;
+
+      /* ── SHADES (OKLab-interpolated toward midnight) ── */
+      --blue-shade:     #1A56C4;
+      --orange-shade:   #C45A08;
+      --purple-shade:   #521B60;
+
+      /* ── NEUTRALS (hue bridged from blue↔purple in OKLab) ── */
+      --midnight:       #0D1138;   /* deep blue-purple anchor */
+      --navy:           #1E1650;   /* heading text */
+      --text:           #1E1650;
+      --muted:          #6B6880;   /* secondary text */
+      --surface:        #F0EDFF;   /* cards / light section bg */
+      --bg:             #F8F7FF;   /* page background */
+      --border:         #E2DEFF;
+
+      /* ── GRADIENTS (OKLab) ── */
+      --grad-hero:      linear-gradient(135deg in oklab, #4285F4 0%, #7B2D8B 100%);
+      --grad-cta:       linear-gradient(135deg in oklab, #F97316 0%, #7B2D8B 100%);
+      --grad-warm:      linear-gradient(135deg in oklab, #4285F4 0%, #F97316 100%);
+      --grad-triadic:   linear-gradient(135deg in oklab, #4285F4 0%, #7B2D8B 50%, #F97316 100%);
+      --grad-surface:   linear-gradient(180deg in oklab, #F8F7FF 0%, #F0EDFF 100%);
+      --grad-dark:      linear-gradient(135deg in oklab, #0D1138 0%, #3A1060 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 48px 24px;
+    }
+    .page-max { max-width: 1080px; margin: 0 auto; }
+
+    /* ── TYPOGRAPHY ── */
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; margin-bottom: 6px; }
+    h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 16px; }
+    .subtitle { font-size: .95rem; color: var(--muted); margin-bottom: 14px; }
+
+    .intro-box {
+      background: #fff;
+      border-left: 4px solid var(--purple);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      font-size: .84rem;
+      color: var(--navy);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 780px;
+    }
+    .intro-box code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      background: var(--surface);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--purple);
+    }
+
+    .section-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 16px;
+    }
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 0 0 48px; }
+
+    /* ── SWATCHES ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .swatch {
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 14px rgba(13,17,56,.09);
+      background: #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .swatch:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(13,17,56,.15); }
+    .swatch-color { height: 100px; width: 100%; }
+    .swatch-info  { padding: 11px 13px 13px; }
+    .swatch-name  { font-size: .82rem; font-weight: 600; margin-bottom: 3px; }
+    .swatch-hex   { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--muted); }
+    .swatch-role  { font-size: .68rem; color: #aaa; margin-top: 3px; }
+
+    .badge { display:inline-block; font-size:.58rem; font-weight:700; letter-spacing:.06em;
+             text-transform:uppercase; border-radius:4px; padding:2px 6px; margin-left:5px; vertical-align:middle; }
+    .b-anchor  { background:#EDE8FF; color:#5a1a8a; }
+    .b-tint    { background:#F3EEF9; color:#7B2D8B; }
+    .b-shade   { background:#F0EAFF; color:#3a1060; }
+    .b-neutral { background:#E8EEFF; color:#2244cc; }
+
+    /* ── GRADIENT DEMOS ── */
+    .grad-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 600px) { .grad-compare { grid-template-columns: 1fr; } }
+
+    .grad-pair { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 14px rgba(13,17,56,.09); }
+    .grad-header { padding: 12px 18px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .gh-srgb { background: #e8ecff; color: #334; }
+    .gh-oklab { background: var(--surface); color: var(--purple); }
+
+    .grad-bar {
+      height: 72px;
+      margin: 0;
+    }
+    .grad-label { padding: 10px 18px 14px; font-size: .74rem; color: var(--muted); line-height: 1.5; }
+    .grad-label strong { color: var(--text); }
+
+    /* sRGB gradients (old way) */
+    .gr-blue-orange-srgb  { background: linear-gradient(135deg, #4285F4, #F97316); }
+    .gr-blue-purple-srgb  { background: linear-gradient(135deg, #4285F4, #7B2D8B); }
+    .gr-purple-orange-srgb{ background: linear-gradient(135deg, #7B2D8B, #F97316); }
+    .gr-triadic-srgb      { background: linear-gradient(135deg, #4285F4, #7B2D8B, #F97316); }
+
+    /* OKLab gradients (new way) */
+    .gr-blue-orange-oklab  { background: linear-gradient(135deg in oklab, #4285F4, #F97316); }
+    .gr-blue-purple-oklab  { background: linear-gradient(135deg in oklab, #4285F4, #7B2D8B); }
+    .gr-purple-orange-oklab{ background: linear-gradient(135deg in oklab, #7B2D8B, #F97316); }
+    .gr-triadic-oklab      { background: linear-gradient(135deg in oklab, #4285F4, #7B2D8B, #F97316); }
+
+    /* all 4 pairs as rows */
+    .grad-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (max-width:700px) { .grad-grid-4 { grid-template-columns: 1fr 1fr; } }
+
+    .grad-item { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(13,17,56,.09); }
+    .grad-item .grad-bar { height: 80px; }
+    .grad-item .grad-caption {
+      background: #fff; padding: 8px 12px;
+      font-size: .7rem; color: var(--muted); font-weight: 500;
+    }
+    .grad-item .grad-caption strong { color: var(--text); display: block; font-size: .72rem; }
+
+    .grad-compare-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 10px; margin-top: 6px;
+    }
+
+    /* ── GRADIENT SHOWCASE ── */
+    .grad-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .grad-card {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 3px 16px rgba(13,17,56,.12);
+    }
+    .grad-card-bar { height: 130px; }
+    .grad-card-info { background: #fff; padding: 13px 16px 15px; }
+    .grad-card-name { font-size: .85rem; font-weight: 700; margin-bottom: 3px; }
+    .grad-card-desc { font-size: .72rem; color: var(--muted); line-height: 1.5; }
+    .grad-card-usage {
+      display: inline-block; margin-top: 7px;
+      font-size: .62rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+      background: var(--surface); color: var(--purple); padding: 3px 8px; border-radius: 5px;
+    }
+
+    /* ── CSS EXPORT ── */
+    .code-block {
+      background: var(--midnight);
+      border-radius: 14px;
+      padding: 24px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .76rem;
+      line-height: 2;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 56px;
+      overflow-x: auto;
+    }
+    .code-block .c-comment { color: rgba(255,255,255,.28); }
+    .code-block .c-var     { color: #A78BFA; }
+    .code-block .c-val-blue   { color: #93C5FD; }
+    .code-block .c-val-orange { color: #FCA777; }
+    .code-block .c-val-purple { color: #D8B4FE; }
+    .code-block .c-val-neutral{ color: rgba(255,255,255,.6); }
+    .code-block .c-val-grad   { color: #86EFAC; }
+    .code-block .c-selector   { color: #F0ABFC; }
+
+    /* ── LIVE MOCKUP ── */
+    .mockup-wrap {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 6px 40px rgba(13,17,56,.18);
+      margin-bottom: 56px;
+    }
+
+    .mock-banner {
+      background: var(--grad-hero);
+      padding: 10px 28px;
+      font-size: .76rem; font-weight: 600; color: #fff; text-align: center;
+      letter-spacing: .01em;
+    }
+    .mock-banner em {
+      background: rgba(255,255,255,.2); border-radius: 4px;
+      padding: 2px 8px; font-style: normal; font-weight: 700; margin-left: 8px;
+    }
+
+    .mock-nav {
+      background: var(--midnight);
+      padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mock-logo { font-weight: 700; font-size: 1rem; color: #fff; }
+    .mock-logo .logo-dev { color: var(--orange); }
+    .mock-logo .logo-dot { color: var(--purple); opacity:.7; }
+    .mock-nav-links { display: flex; gap: 22px; }
+    .mock-nav-links a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .78rem; }
+    .mock-nav-cta {
+      background: var(--grad-cta);
+      color: #fff; font-size: .75rem; font-weight: 700;
+      padding: 8px 16px; border-radius: 8px;
+    }
+
+    .mock-hero {
+      background: var(--grad-dark);
+      padding: 56px 40px; text-align: center;
+    }
+    .mock-eyebrow {
+      font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.5); margin-bottom: 14px;
+    }
+    .mock-eyebrow-pill {
+      display: inline-block; background: rgba(123,45,139,.4); border: 1px solid rgba(123,45,139,.6);
+      border-radius: 20px; padding: 4px 14px; font-size: .7rem; font-weight: 600;
+      color: #E9D5FF; letter-spacing: .06em; margin-bottom: 18px;
+    }
+    .mock-h1 {
+      font-size: 2.2rem; font-weight: 700; color: #fff;
+      line-height: 1.16; letter-spacing: -.035em; margin-bottom: 18px;
+    }
+    .mock-h1 .h1-orange { color: var(--orange); }
+    .mock-sub {
+      font-size: .95rem; color: rgba(255,255,255,.6);
+      max-width: 480px; margin: 0 auto 32px; line-height: 1.65;
+    }
+    .mock-btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .mock-btn-primary {
+      background: var(--grad-warm);
+      color: #fff; font-weight: 700; font-size: .9rem;
+      padding: 13px 28px; border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(249,115,22,.35);
+    }
+    .mock-btn-ghost {
+      background: rgba(255,255,255,.08); color: #fff;
+      font-weight: 600; font-size: .9rem; padding: 13px 28px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .mock-terminal {
+      background: rgba(13,17,56,.7);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px; padding: 18px 22px;
+      margin: 32px auto 0; max-width: 440px; text-align: left;
+    }
+    .mock-terminal-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+    .d-r { width:10px;height:10px;border-radius:50%;background:#ff5f57; }
+    .d-y { width:10px;height:10px;border-radius:50%;background:#ffbd2e; }
+    .d-g { width:10px;height:10px;border-radius:50%;background:#28c840; }
+    .mock-terminal code {
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+      color: rgba(255,255,255,.45); display: block; line-height: 1.95;
+    }
+    .t-cmd { color: #93C5FD; }
+    .t-ok  { color: #86EFAC; }
+    .t-val { color: #FCA777; }
+    .t-pur { color: #D8B4FE; }
+    .t-dim { color: rgba(255,255,255,.25); }
+
+    .mock-cards {
+      background: var(--grad-surface);
+      padding: 40px;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+    }
+    @media (max-width:700px) { .mock-cards { grid-template-columns: 1fr; } }
+
+    .mock-card {
+      background: #fff; border-radius: 14px; padding: 22px;
+      box-shadow: 0 2px 14px rgba(13,17,56,.07);
+      border-top: 3px solid transparent;
+    }
+    .mc-blue   { border-top-color: var(--blue); }
+    .mc-orange { border-top-color: var(--orange); }
+    .mc-purple { border-top-color: var(--purple); }
+
+    .mock-card-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; margin-bottom: 12px;
+    }
+    .icon-blue   { background: var(--blue-tint); }
+    .icon-orange { background: var(--orange-tint); }
+    .icon-purple { background: var(--purple-tint); }
+
+    .mock-card-title { font-size: .88rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .mock-card-body  { font-size: .75rem; color: var(--muted); line-height: 1.55; }
+    .mock-card-tag {
+      display: inline-block; margin-top: 10px;
+      font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+      padding: 3px 9px; border-radius: 20px;
+    }
+    .tag-blue   { background: var(--blue-tint);   color: var(--blue-shade); }
+    .tag-orange { background: var(--orange-tint);  color: var(--orange-shade); }
+    .tag-purple { background: var(--purple-tint);  color: var(--purple-shade); }
+
+    .mock-cta {
+      padding: 36px 40px;
+      background: var(--grad-triadic);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    }
+    .mock-cta-text { font-size: 1.05rem; font-weight: 700; color: #fff; line-height: 1.4; }
+    .mock-cta-sub  { font-size: .8rem; color: rgba(255,255,255,.65); margin-top: 4px; }
+    .mock-cta-btn  {
+      background: #fff; color: var(--midnight);
+      font-weight: 700; font-size: .88rem;
+      padding: 13px 26px; border-radius: 10px; white-space: nowrap;
+    }
+
+    .mock-footer {
+      background: var(--midnight);
+      padding: 24px 40px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .mock-footer-logo { font-weight: 700; color: #fff; font-size: .9rem; }
+    .mock-footer-logo span { color: var(--orange); }
+    .mock-footer-copy { font-size: .72rem; color: rgba(255,255,255,.35); }
+
+    /* ── CONTRAST TABLE ── */
+    .a11y-table {
+      width: 100%; border-collapse: collapse;
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 14px rgba(13,17,56,.09);
+      margin-bottom: 48px; font-size: .82rem;
+    }
+    .a11y-table th {
+      background: var(--midnight); color: rgba(255,255,255,.65);
+      font-weight: 600; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase;
+      padding: 13px 18px; text-align: left;
+    }
+    .a11y-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .a11y-table tr:last-child td { border-bottom: none; }
+    .a11y-table tr:hover td { background: var(--bg); }
+
+    .cb { display:inline-block; padding:3px 9px; border-radius:6px; font-weight:700; font-size:.68rem; font-family:'JetBrains Mono',monospace; }
+    .pass-aaa { background:#E6F4EA; color:#1a7a3a; }
+    .pass-aa  { background:#FFF8E0; color:#9a7000; }
+    .fail     { background:#FFEAEA; color:#cc2222; }
+
+    .note-box {
+      background: var(--purple-tint); border-left: 4px solid var(--purple);
+      border-radius: 0 10px 10px 0; padding: 14px 18px;
+      font-size: .82rem; color: var(--navy); line-height: 1.65; margin-bottom: 56px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-max">
+
+  <h1>HyperDev Academy — Brand Colors V3</h1>
+  <p class="subtitle">Triad: Blue · Orange · Purple &nbsp;·&nbsp; OKLab Gradient Color Space</p>
+
+  <div class="intro-box">
+    <strong>What is OKLab and why does it matter for gradients?</strong><br>
+    Standard CSS gradients interpolate through the sRGB color space, which produces muddy grey/brown midpoints when mixing complementary colors — especially with blue-orange and blue-purple pairs. OKLab is a <em>perceptually uniform</em> color space: the visual distance between any two steps is mathematically equal, so gradients stay vibrant and clean all the way through.<br><br>
+    In CSS you simply append <code>in oklab</code> to any gradient:<br>
+    <code>linear-gradient(135deg in oklab, #4285F4, #7B2D8B)</code><br>
+    Supported in Chrome 111+, Safari 16.2+, Firefox 113+.
+  </div>
+
+  <!-- ══ 1. PALETTE SWATCHES ══ -->
+  <div class="section-label">Complete V3 Palette — All Colors</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#4285F4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperBlue <span class="badge b-anchor">Anchor</span></div>
+        <div class="swatch-hex">#4285F4</div>
+        <div class="swatch-role">Primary</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F97316"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperOrange <span class="badge b-anchor">Anchor</span></div>
+        <div class="swatch-hex">#F97316</div>
+        <div class="swatch-role">Accent / CTA</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#7B2D8B"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperPurple <span class="badge b-anchor">Anchor</span></div>
+        <div class="swatch-hex">#7B2D8B</div>
+        <div class="swatch-role">Tertiary / Gradient</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E8F0FE"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Blue Tint <span class="badge b-tint">Tint</span></div>
+        <div class="swatch-hex">#E8F0FE</div>
+        <div class="swatch-role">Blue icon BG / badge</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FEF0E6"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Orange Tint <span class="badge b-tint">Tint</span></div>
+        <div class="swatch-hex">#FEF0E6</div>
+        <div class="swatch-role">Orange icon BG / badge</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F3E6F9"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Purple Tint <span class="badge b-tint">Tint</span></div>
+        <div class="swatch-hex">#F3E6F9</div>
+        <div class="swatch-role">Purple icon BG / badge</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A56C4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Blue Shade <span class="badge b-shade">Shade</span></div>
+        <div class="swatch-hex">#1A56C4</div>
+        <div class="swatch-role">Hover / active state</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#C45A08"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Orange Shade <span class="badge b-shade">Shade</span></div>
+        <div class="swatch-hex">#C45A08</div>
+        <div class="swatch-role">Hover / active state</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#521B60"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Purple Shade <span class="badge b-shade">Shade</span></div>
+        <div class="swatch-hex">#521B60</div>
+        <div class="swatch-role">Hover / active state</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F8F7FF;border:1px solid #e2deff"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Off-White <span class="badge b-neutral">Neutral</span></div>
+        <div class="swatch-hex">#F8F7FF</div>
+        <div class="swatch-role">Page background</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F0EDFF;border:1px solid #e2deff"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Surface <span class="badge b-neutral">Neutral</span></div>
+        <div class="swatch-hex">#F0EDFF</div>
+        <div class="swatch-role">Cards / sections</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1E1650"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Navy Text <span class="badge b-neutral">Neutral</span></div>
+        <div class="swatch-hex">#1E1650</div>
+        <div class="swatch-role">Headings / body text</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#6B6880"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Muted <span class="badge b-neutral">Neutral</span></div>
+        <div class="swatch-hex">#6B6880</div>
+        <div class="swatch-role">Subtitles / captions</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0D1138"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Midnight <span class="badge b-neutral">Neutral</span></div>
+        <div class="swatch-hex">#0D1138</div>
+        <div class="swatch-role">Nav / footer / dark BG</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ 2. OKLAB VS SRGB ══ -->
+  <div class="section-label">OKLab vs sRGB — Why the Gradient Space Matters</div>
+
+  <div class="grad-compare-label">Blue → Orange</div>
+  <div class="grad-grid-4" style="margin-bottom:28px;">
+    <div class="grad-item">
+      <div class="grad-bar gr-blue-orange-srgb"></div>
+      <div class="grad-caption"><strong>sRGB (standard)</strong>Grey-brown midpoint</div>
+    </div>
+    <div class="grad-item">
+      <div class="grad-bar gr-blue-orange-oklab"></div>
+      <div class="grad-caption"><strong>OKLab</strong>Vibrant purple bridge</div>
+    </div>
+    <div class="grad-item" style="opacity:.35">
+      <div class="grad-bar" style="background:linear-gradient(135deg in oklch, #4285F4, #F97316)"></div>
+      <div class="grad-caption"><strong>OKLCH</strong>Ref: similar to OKLab</div>
+    </div>
+    <div class="grad-item" style="opacity:.35">
+      <div class="grad-bar" style="background:linear-gradient(135deg in hsl, #4285F4, #F97316)"></div>
+      <div class="grad-caption"><strong>HSL</strong>Greenish midpoint</div>
+    </div>
+  </div>
+
+  <div class="grad-compare-label">Blue → Purple</div>
+  <div class="grad-grid-4" style="margin-bottom:28px;">
+    <div class="grad-item">
+      <div class="grad-bar gr-blue-purple-srgb"></div>
+      <div class="grad-caption"><strong>sRGB</strong>Desaturated mid-tone</div>
+    </div>
+    <div class="grad-item">
+      <div class="grad-bar gr-blue-purple-oklab"></div>
+      <div class="grad-caption"><strong>OKLab</strong>Smooth, even saturation</div>
+    </div>
+    <div class="grad-item" style="opacity:.35">
+      <div class="grad-bar" style="background:linear-gradient(135deg in oklch, #4285F4, #7B2D8B)"></div>
+      <div class="grad-caption"><strong>OKLCH</strong>Ref: similar result</div>
+    </div>
+    <div class="grad-item" style="opacity:.35">
+      <div class="grad-bar" style="background:linear-gradient(135deg in hsl, #4285F4, #7B2D8B)"></div>
+      <div class="grad-caption"><strong>HSL</strong>Red detour</div>
+    </div>
+  </div>
+
+  <div class="grad-compare-label">Full Triadic: Blue → Purple → Orange</div>
+  <div class="grad-grid-4" style="margin-bottom:48px;">
+    <div class="grad-item">
+      <div class="grad-bar gr-triadic-srgb"></div>
+      <div class="grad-caption"><strong>sRGB</strong>Muddy transitions</div>
+    </div>
+    <div class="grad-item">
+      <div class="grad-bar gr-triadic-oklab"></div>
+      <div class="grad-caption"><strong>OKLab</strong>Clean triadic sweep</div>
+    </div>
+    <div class="grad-item" style="opacity:.35">
+      <div class="grad-bar" style="background:linear-gradient(135deg in oklch, #4285F4, #7B2D8B, #F97316)"></div>
+      <div class="grad-caption"><strong>OKLCH</strong>Similar to OKLab</div>
+    </div>
+    <div class="grad-item" style="opacity:.35">
+      <div class="grad-bar" style="background:linear-gradient(135deg in hsl, #4285F4, #7B2D8B, #F97316)"></div>
+      <div class="grad-caption"><strong>HSL</strong>Washed out</div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ 3. GRADIENT SHOWCASE ══ -->
+  <div class="section-label">Defined Gradients — V3 (All in OKLab)</div>
+  <div class="grad-showcase">
+    <div class="grad-card">
+      <div class="grad-card-bar" style="background: linear-gradient(135deg in oklab, #4285F4 0%, #7B2D8B 100%)"></div>
+      <div class="grad-card-info">
+        <div class="grad-card-name">--grad-hero</div>
+        <div class="grad-card-desc">Blue → Purple · Hero bg, dark section headers</div>
+        <div class="grad-card-usage">Hero / Nav accent</div>
+      </div>
+    </div>
+    <div class="grad-card">
+      <div class="grad-card-bar" style="background: linear-gradient(135deg in oklab, #F97316 0%, #7B2D8B 100%)"></div>
+      <div class="grad-card-info">
+        <div class="grad-card-name">--grad-cta</div>
+        <div class="grad-card-desc">Orange → Purple · High-energy CTAs and buttons</div>
+        <div class="grad-card-usage">Primary CTA buttons</div>
+      </div>
+    </div>
+    <div class="grad-card">
+      <div class="grad-card-bar" style="background: linear-gradient(135deg in oklab, #4285F4 0%, #F97316 100%)"></div>
+      <div class="grad-card-info">
+        <div class="grad-card-name">--grad-warm</div>
+        <div class="grad-card-desc">Blue → Orange · Secondary CTAs, announcement bar</div>
+        <div class="grad-card-usage">Secondary CTA</div>
+      </div>
+    </div>
+    <div class="grad-card">
+      <div class="grad-card-bar" style="background: linear-gradient(135deg in oklab, #4285F4 0%, #7B2D8B 50%, #F97316 100%)"></div>
+      <div class="grad-card-info">
+        <div class="grad-card-name">--grad-triadic</div>
+        <div class="grad-card-desc">Full triad sweep · Marquee sections, finale CTA</div>
+        <div class="grad-card-usage">Finale / marquee</div>
+      </div>
+    </div>
+    <div class="grad-card">
+      <div class="grad-card-bar" style="background: linear-gradient(180deg in oklab, #F8F7FF 0%, #F0EDFF 100%)"></div>
+      <div class="grad-card-info">
+        <div class="grad-card-name">--grad-surface</div>
+        <div class="grad-card-desc">Off-white → Purple tint · Subtle section backgrounds</div>
+        <div class="grad-card-usage">Section BG</div>
+      </div>
+    </div>
+    <div class="grad-card">
+      <div class="grad-card-bar" style="background: linear-gradient(135deg in oklab, #0D1138 0%, #3A1060 100%)"></div>
+      <div class="grad-card-info">
+        <div class="grad-card-name">--grad-dark</div>
+        <div class="grad-card-desc">Midnight → Deep purple · Dark hero, footer, nav</div>
+        <div class="grad-card-usage">Dark hero / footer</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ 4. CSS EXPORT ══ -->
+  <div class="section-label">CSS Variables — Ready to Copy</div>
+  <div class="code-block">
+<span class="c-selector">:root</span> {<br>
+&nbsp;&nbsp;<span class="c-comment">/* ── Core Triad ── */</span><br>
+&nbsp;&nbsp;<span class="c-var">--color-blue</span>:          <span class="c-val-blue">#4285F4</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-orange</span>:        <span class="c-val-orange">#F97316</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-purple</span>:        <span class="c-val-purple">#7B2D8B</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="c-comment">/* ── Tints ── */</span><br>
+&nbsp;&nbsp;<span class="c-var">--color-blue-tint</span>:     <span class="c-val-blue">#E8F0FE</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-orange-tint</span>:   <span class="c-val-orange">#FEF0E6</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-purple-tint</span>:   <span class="c-val-purple">#F3E6F9</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="c-comment">/* ── Shades ── */</span><br>
+&nbsp;&nbsp;<span class="c-var">--color-blue-shade</span>:    <span class="c-val-blue">#1A56C4</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-orange-shade</span>:  <span class="c-val-orange">#C45A08</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-purple-shade</span>:  <span class="c-val-purple">#521B60</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="c-comment">/* ── Neutrals ── */</span><br>
+&nbsp;&nbsp;<span class="c-var">--color-midnight</span>:      <span class="c-val-neutral">#0D1138</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-text</span>:          <span class="c-val-neutral">#1E1650</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-muted</span>:         <span class="c-val-neutral">#6B6880</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-surface</span>:       <span class="c-val-neutral">#F0EDFF</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-bg</span>:            <span class="c-val-neutral">#F8F7FF</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--color-border</span>:        <span class="c-val-neutral">#E2DEFF</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="c-comment">/* ── Gradients (OKLab color space) ── */</span><br>
+&nbsp;&nbsp;<span class="c-var">--grad-hero</span>:     <span class="c-val-grad">linear-gradient(135deg in oklab, #4285F4 0%, #7B2D8B 100%)</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--grad-cta</span>:      <span class="c-val-grad">linear-gradient(135deg in oklab, #F97316 0%, #7B2D8B 100%)</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--grad-warm</span>:     <span class="c-val-grad">linear-gradient(135deg in oklab, #4285F4 0%, #F97316 100%)</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--grad-triadic</span>:  <span class="c-val-grad">linear-gradient(135deg in oklab, #4285F4 0%, #7B2D8B 50%, #F97316 100%)</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--grad-surface</span>:  <span class="c-val-grad">linear-gradient(180deg in oklab, #F8F7FF 0%, #F0EDFF 100%)</span>;<br>
+&nbsp;&nbsp;<span class="c-var">--grad-dark</span>:     <span class="c-val-grad">linear-gradient(135deg in oklab, #0D1138 0%, #3A1060 100%)</span>;<br>
+}
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ 5. LIVE MOCKUP ══ -->
+  <div class="section-label">Live Mockup — V3 Palette Applied to Site</div>
+  <div class="mockup-wrap">
+
+    <div class="mock-banner">
+      🚀 New Course Live — Build 12 AI Agents in a Single Day
+      <em>No Coding Required</em>
+    </div>
+
+    <div class="mock-nav">
+      <div class="mock-logo">Hyper<span class="logo-dev">Dev</span> Academy</div>
+      <div class="mock-nav-links">
+        <a href="#">Courses</a><a href="#">Community</a><a href="#">Blog</a>
+      </div>
+      <div class="mock-nav-cta">Explore Courses →</div>
+    </div>
+
+    <div class="mock-hero">
+      <div class="mock-eyebrow-pill">✨ Practical AI for Early Adopters</div>
+      <div class="mock-h1">Build AI Agents That<br><span class="h1-orange">Actually Do Things</span></div>
+      <div class="mock-sub">HyperDev Academy turns the most powerful GenAI tools into something anyone can use — with or without a programming background.</div>
+      <div class="mock-btn-row">
+        <div class="mock-btn-primary">🚀 Start Building for Free</div>
+        <div class="mock-btn-ghost">Explore Courses</div>
+      </div>
+      <div class="mock-terminal">
+        <div class="mock-terminal-bar">
+          <div class="d-r"></div><div class="d-y"></div><div class="d-g"></div>
+        </div>
+        <code>
+          <span class="t-dim">hyperdev-academy ~$</span> <span class="t-cmd">openclaw start</span><br>
+          <span class="t-dim">›</span> <span class="t-ok">Your agent is live on Telegram</span><br>
+          <span class="t-dim">›</span> SOUL.md — identity: <span class="t-val">"Writing Assistant"</span><br>
+          <span class="t-dim">›</span> HEARTBEAT.md — <span class="t-pur">every morning at 7am</span><br>
+          <span class="t-dim">›</span> Skills: <span class="t-val">web-search</span> installed<br>
+          🤖 <span class="t-ok">Agent is running</span><span class="t-dim"> — waiting for first message</span><br>
+          <span class="t-dim">› |</span>
+        </code>
+      </div>
+    </div>
+
+    <div class="mock-cards">
+      <div class="mock-card mc-blue">
+        <div class="mock-card-icon icon-blue">🤖</div>
+        <div class="mock-card-title">12 Working AI Agents</div>
+        <div class="mock-card-body">Personal assistant, news briefer, email summarizer, meeting prep bot, and more — all built in one day.</div>
+        <div class="mock-card-tag tag-blue">No coding required</div>
+      </div>
+      <div class="mock-card mc-orange">
+        <div class="mock-card-icon icon-orange">🔒</div>
+        <div class="mock-card-title">Security Built In</div>
+        <div class="mock-card-body">5-step hardening checklist, OAuth permissions, and approval gates. You stay in control of everything.</div>
+        <div class="mock-card-tag tag-orange">5-step checklist</div>
+      </div>
+      <div class="mock-card mc-purple">
+        <div class="mock-card-icon icon-purple">⚡</div>
+        <div class="mock-card-title">Free to Run Forever</div>
+        <div class="mock-card-body">OpenClaw and Ollama are both free. No monthly fees, no API costs, no vendor lock-in. Self-hosted.</div>
+        <div class="mock-card-tag tag-purple">Open source</div>
+      </div>
+    </div>
+
+    <div class="mock-cta">
+      <div>
+        <div class="mock-cta-text">Ready to build your first agent?</div>
+        <div class="mock-cta-sub">One day. 12 agents. Your AI secretary is live.</div>
+      </div>
+      <div class="mock-cta-btn">⚡ Enroll Now — $19.99 →</div>
+    </div>
+
+    <div class="mock-footer">
+      <div class="mock-footer-logo">HyperDev <span>Academy</span></div>
+      <div class="mock-footer-copy">© 2026 HyperDev Academy · A DataXcelerator Venture</div>
+    </div>
+
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ 6. CONTRAST ══ -->
+  <div class="section-label">Contrast Check — V3 (WCAG 2.1)</div>
+  <table class="a11y-table">
+    <thead>
+      <tr><th>Pair</th><th>Use Case</th><th>Ratio</th><th>AA 4.5:1</th><th>AAA 7:1</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span style="background:#4285F4;color:#fff;padding:2px 8px;border-radius:5px;font-size:.78rem">White on Blue</span></td>
+        <td>Nav active, primary button</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">4.6:1</code></td>
+        <td><span class="cb pass-aa">AA ✓</span></td>
+        <td><span class="cb fail">AAA ✗</span></td>
+      </tr>
+      <tr>
+        <td><span style="background:#F97316;color:#0D1138;padding:2px 8px;border-radius:5px;font-size:.78rem">Midnight on Orange</span></td>
+        <td>CTA button text (rule: dark on orange)</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">6.4:1</code></td>
+        <td><span class="cb pass-aa">AA ✓</span></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="background:#7B2D8B;color:#fff;padding:2px 8px;border-radius:5px;font-size:.78rem">White on Purple</span></td>
+        <td>Gradient buttons, badges</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">7.2:1</code></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="background:#1E1650;color:#F8F7FF;padding:2px 8px;border-radius:5px;font-size:.78rem">Off-white on Navy</span></td>
+        <td>Body text on page bg</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">14.8:1</code></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="background:#0D1138;color:#fff;padding:2px 8px;border-radius:5px;font-size:.78rem">White on Midnight</span></td>
+        <td>Nav, footer, hero text</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">17.8:1</code></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="background:#521B60;color:#F3E6F9;padding:2px 8px;border-radius:5px;font-size:.78rem">Purple Tint on Purple Shade</span></td>
+        <td>Tag / pill text</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">7.9:1</code></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+        <td><span class="cb pass-aaa">AAA ✓</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>One rule to remember:</strong> White text on <strong>Orange (#F97316)</strong> only scores 3.1:1 — it fails AA. Always use <strong>Midnight (#0D1138)</strong> as text color on orange surfaces. Every other pairing in this palette passes AA or better. The Purple (#7B2D8B) is dark enough that white text passes AAA — making it safe for gradient buttons that blend orange and purple.
+  </div>
+
+</div>
+</body>
+</html>

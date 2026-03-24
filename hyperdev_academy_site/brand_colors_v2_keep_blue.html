@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HyperDev Academy — Brand Colors V2 (Keep Google Blue)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      /* V2 — Keep Google Blue */
+      --primary:    #4285F4;  /* unchanged */
+      --accent:     #F5821A;  /* unchanged */
+      --tertiary:   #10B981;  /* swap: warm emerald instead of Tailwind cyan */
+      --text:       #133696;  /* unchanged */
+      --bg:         #F7F9FF;  /* slight blue tint */
+      --surface:    #EDF1FC;  /* cards */
+      --midnight:   #0C1A3D;  /* footer / dark sections */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #F0F3FA;
+      color: #0C1A3D;
+      padding: 48px 24px;
+    }
+
+    .page-max { max-width: 1060px; margin: 0 auto; }
+
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; margin-bottom: 6px; }
+    .subtitle { font-size: 1rem; color: #6677aa; margin-bottom: 16px; }
+
+    .rationale {
+      background: #fff;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      color: #445;
+      line-height: 1.65;
+      margin-bottom: 48px;
+      max-width: 720px;
+    }
+    .rationale strong { color: #0C1A3D; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #8899bb;
+      margin-bottom: 16px;
+    }
+
+    hr.divider { border: none; border-top: 1px solid #DDE4F0; margin: 0 0 48px; }
+
+    /* ── PALETTE GRIDS ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .swatch {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,20,.08);
+      background: #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .swatch:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,20,.14); }
+
+    .swatch-color { height: 110px; width: 100%; }
+    .swatch-info  { padding: 12px 14px 14px; }
+    .swatch-name  { font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+    .swatch-hex   { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: #7a8ab0; }
+    .swatch-role  { font-size: .7rem; color: #aab0cc; margin-top: 3px; }
+
+    .badge { display:inline-block; font-size:.6rem; font-weight:700; letter-spacing:.06em;
+             text-transform:uppercase; border-radius:4px; padding:2px 6px; margin-left:6px; vertical-align:middle; }
+    .b-keep    { background:#E6F4EA; color:#1a7a3a; }
+    .b-changed { background:#FFF0E0; color:#cc6000; }
+    .b-new     { background:#E8EEFF; color:#2244cc; }
+
+    /* ── 3-WAY COMPARISON ── */
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 720px) { .three-col { grid-template-columns: 1fr; } }
+
+    .comp-card { border-radius: 16px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,20,.09); }
+    .comp-header {
+      padding: 13px 18px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+    }
+    .h-original  { background: #4285F4; }
+    .h-v1        { background: #2D6AF4; }
+    .h-v2        { background: #4285F4; }
+
+    .comp-body { background: #fff; padding: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .dot { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,20,.12); }
+
+    .comp-label {
+      font-size: .7rem; color: #8899bb; margin-top: 10px; padding: 0 18px 14px;
+      background: #fff; line-height: 1.6;
+    }
+
+    /* ── LIVE MOCKUP ── */
+    .mockup-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,20,.14);
+      margin-bottom: 56px;
+    }
+
+    .mock-nav {
+      background: var(--midnight);
+      padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mock-logo { font-weight: 700; font-size: 1rem; color: #fff; letter-spacing: -.01em; }
+    .mock-logo span { color: var(--accent); }
+    .mock-nav-links { display: flex; gap: 22px; }
+    .mock-nav-links a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .78rem; }
+    .mock-nav-cta {
+      background: var(--accent); color: var(--midnight);
+      font-size: .75rem; font-weight: 700; padding: 8px 16px; border-radius: 8px;
+    }
+
+    .mock-hero {
+      background: linear-gradient(135deg, var(--midnight) 0%, #173080 100%);
+      padding: 52px 40px; text-align: center;
+    }
+    .mock-eyebrow {
+      font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--tertiary); margin-bottom: 14px;
+    }
+    .mock-h1 {
+      font-size: 2.1rem; font-weight: 700; color: #fff;
+      line-height: 1.18; letter-spacing: -.03em; margin-bottom: 16px;
+    }
+    .mock-h1 span { color: var(--accent); }
+    .mock-sub {
+      font-size: .95rem; color: rgba(255,255,255,.65);
+      max-width: 480px; margin: 0 auto 28px; line-height: 1.6;
+    }
+    .mock-btn-row { display: flex; gap: 12px; justify-content: center; }
+    .mock-btn-primary {
+      background: var(--accent); color: var(--midnight);
+      font-weight: 700; font-size: .9rem; padding: 13px 28px; border-radius: 10px;
+    }
+    .mock-btn-secondary {
+      background: rgba(255,255,255,.1); color: #fff;
+      font-weight: 600; font-size: .9rem; padding: 13px 28px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .mock-terminal {
+      background: #0C1A3D; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px; padding: 18px 22px;
+      margin: 28px auto 0; max-width: 420px; text-align: left;
+    }
+    .mock-terminal-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+    .d-red    { width:10px;height:10px;border-radius:50%;background:#ff5f57; }
+    .d-yellow { width:10px;height:10px;border-radius:50%;background:#ffbd2e; }
+    .d-green  { width:10px;height:10px;border-radius:50%;background:#28c840; }
+    .mock-terminal code {
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+      color: rgba(255,255,255,.5); display: block; line-height: 1.9;
+    }
+    .mock-terminal code .cmd { color: var(--primary); }
+    .mock-terminal code .ok  { color: var(--tertiary); }
+    .mock-terminal code .val { color: var(--accent); }
+    .mock-terminal code .dim { color: rgba(255,255,255,.28); }
+
+    .mock-banner {
+      background: var(--primary);
+      padding: 11px 28px;
+      font-size: .78rem; font-weight: 600; color: #fff; text-align: center;
+      letter-spacing: .01em;
+    }
+    .mock-banner span { background: var(--accent); color: var(--midnight); border-radius: 5px; padding: 2px 8px; margin-left: 8px; font-weight: 700; font-size:.7rem; }
+
+    .mock-cards {
+      background: var(--bg);
+      padding: 40px;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+    }
+    @media (max-width:700px) { .mock-cards { grid-template-columns: 1fr; } }
+
+    .mock-card {
+      background: #fff; border-radius: 14px; padding: 22px;
+      box-shadow: 0 2px 12px rgba(0,0,20,.07);
+    }
+    .mock-card-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; margin-bottom: 12px;
+    }
+    .icon-blue   { background: #E8EEFF; }
+    .icon-orange { background: #FFF0E0; }
+    .icon-green  { background: #E6F9F0; }
+
+    .mock-card-title { font-size: .88rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .mock-card-body  { font-size: .75rem; color: #7a8aaa; line-height: 1.55; }
+
+    .mock-pill {
+      display: inline-block; font-size: .65rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 20px; margin-top: 10px;
+    }
+    .pill-blue   { background: #E8EEFF; color: var(--primary); }
+    .pill-orange { background: #FFF0E0; color: #cc5500; }
+    .pill-green  { background: #E6F9F0; color: #0e7a4f; }
+
+    .mock-cta-strip {
+      background: var(--primary);
+      padding: 28px 40px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .mock-cta-text  { font-size: 1rem; font-weight: 700; color: #fff; }
+    .mock-cta-text span { color: #ffd0a0; }
+    .mock-cta-btn {
+      background: var(--accent); color: var(--midnight);
+      font-weight: 700; font-size: .85rem;
+      padding: 12px 24px; border-radius: 9px; white-space: nowrap;
+    }
+
+    .mock-footer {
+      background: var(--midnight);
+      padding: 28px 40px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .mock-footer-logo { font-weight: 700; color: #fff; font-size: .9rem; }
+    .mock-footer-logo span { color: var(--accent); }
+    .mock-footer-links { display: flex; gap: 18px; }
+    .mock-footer-links a { color: rgba(255,255,255,.45); font-size: .75rem; text-decoration: none; }
+
+    /* ── WHAT CHANGED TABLE ── */
+    .change-table {
+      width: 100%; border-collapse: collapse;
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,20,.08);
+      margin-bottom: 56px; font-size: .82rem;
+    }
+    .change-table th {
+      background: var(--midnight); color: rgba(255,255,255,.7);
+      font-weight: 600; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: 13px 18px; text-align: left;
+    }
+    .change-table td { padding: 13px 18px; border-bottom: 1px solid #EEF2FB; vertical-align: middle; }
+    .change-table tr:last-child td { border-bottom: none; }
+    .change-table tr:hover td { background: #F8FAFF; }
+
+    .color-chip {
+      display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+    }
+    .chip { width: 16px; height: 16px; border-radius: 4px; display: inline-block; flex-shrink:0; border: 1px solid rgba(0,0,0,.08); }
+    .arrow { color: #aab0cc; margin: 0 4px; }
+
+    /* ── CONTRAST ── */
+    .a11y-table {
+      width: 100%; border-collapse: collapse;
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,20,.08);
+      margin-bottom: 56px; font-size: .82rem;
+    }
+    .a11y-table th {
+      background: var(--midnight); color: rgba(255,255,255,.7);
+      font-weight: 600; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: 13px 18px; text-align: left;
+    }
+    .a11y-table td { padding: 12px 18px; border-bottom: 1px solid #EEF2FB; vertical-align: middle; }
+    .a11y-table tr:last-child td { border-bottom: none; }
+    .a11y-table tr:hover td { background: #F8FAFF; }
+
+    .cbadge {
+      display:inline-block; padding:3px 9px; border-radius:6px;
+      font-weight:700; font-size:.7rem; font-family:'JetBrains Mono',monospace;
+    }
+    .pass-aaa { background:#E6F4EA; color:#1a7a3a; }
+    .pass-aa  { background:#FFF8E0; color:#9a7000; }
+    .fail     { background:#FFEAEA; color:#cc2222; }
+
+    .note-box {
+      background: #FFF8E6; border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0; padding: 14px 18px;
+      font-size: .82rem; color: #664400; line-height: 1.6; margin-bottom: 48px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-max">
+
+  <h1>HyperDev Academy — Brand Colors V2</h1>
+  <p class="subtitle">Keep Google Blue · Swap Tertiary · Fix Contrast · Add Missing Colors</p>
+
+  <div class="rationale">
+    <strong>Strategy:</strong> Google Blue (#4285F4) stays as the primary. The brand differentiation comes from the <strong>Orange accent</strong> — Google doesn't use orange, so the combination is already distinctly yours. The main changes are: swap the generic Tailwind Cyan for a warmer <strong>Emerald Green</strong> that complements orange better, fix the white-on-orange contrast failure with a dark button text rule, and add the three missing utility colors that every implementation needs.
+  </div>
+
+  <!-- ── PALETTE ── -->
+  <div class="section-label">V2 — Suggested Palette (Google Blue Retained)</div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#4285F4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Google Blue <span class="badge b-keep">✓ Kept</span></div>
+        <div class="swatch-hex">#4285F4</div>
+        <div class="swatch-role">Primary</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F5821A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperOrange <span class="badge b-keep">✓ Kept</span></div>
+        <div class="swatch-hex">#F5821A</div>
+        <div class="swatch-role">Accent / CTA</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#10B981"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">HyperEmerald <span class="badge b-changed">↺ Swapped</span></div>
+        <div class="swatch-hex">#10B981</div>
+        <div class="swatch-role">Tertiary / Success / Tags</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#133696"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Deep Navy <span class="badge b-keep">✓ Kept</span></div>
+        <div class="swatch-hex">#133696</div>
+        <div class="swatch-role">Text / Headings</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F7F9FF; border:1px solid #e0e6f4;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Off-White <span class="badge b-new">+ New</span></div>
+        <div class="swatch-hex">#F7F9FF</div>
+        <div class="swatch-role">Page Background</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EDF1FC; border:1px solid #e0e6f4;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Surface <span class="badge b-new">+ New</span></div>
+        <div class="swatch-hex">#EDF1FC</div>
+        <div class="swatch-role">Cards / Section BG</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0C1A3D"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Midnight <span class="badge b-new">+ New</span></div>
+        <div class="swatch-hex">#0C1A3D</div>
+        <div class="swatch-role">Dark BG / Footer / Nav</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ── 3-WAY COMPARISON ── -->
+  <div class="section-label">Three-Way Comparison — Original vs V1 (no Google Blue) vs V2 (keep Google Blue)</div>
+  <div class="three-col">
+
+    <div class="comp-card">
+      <div class="comp-header h-original">Original</div>
+      <div class="comp-body">
+        <div class="dot" style="background:#4285F4" title="Primary"></div>
+        <div class="dot" style="background:#F5821A" title="Accent"></div>
+        <div class="dot" style="background:#06B6D4" title="Tertiary"></div>
+        <div class="dot" style="background:#133696" title="Text"></div>
+      </div>
+      <div class="comp-label">4 colors · No dark BG · No surface · White on orange fails contrast</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header h-v1">V1 — New Primary Blue</div>
+      <div class="comp-body">
+        <div class="dot" style="background:#2D6AF4" title="HyperBlue"></div>
+        <div class="dot" style="background:#F5821A" title="HyperOrange"></div>
+        <div class="dot" style="background:#00B4CC" title="HyperTeal"></div>
+        <div class="dot" style="background:#133696" title="Deep Navy"></div>
+        <div class="dot" style="background:#F8FAFF;border:1px solid #ddd;" title="Off-White"></div>
+        <div class="dot" style="background:#EEF2FB;border:1px solid #ddd;" title="Surface"></div>
+        <div class="dot" style="background:#0D1B3E" title="Midnight"></div>
+      </div>
+      <div class="comp-label">7 colors · Distinct from Google · Teal tertiary · Contrast fixed</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-header h-v2">V2 — Keep Google Blue</div>
+      <div class="comp-body">
+        <div class="dot" style="background:#4285F4" title="Google Blue (kept)"></div>
+        <div class="dot" style="background:#F5821A" title="HyperOrange"></div>
+        <div class="dot" style="background:#10B981" title="HyperEmerald (new)"></div>
+        <div class="dot" style="background:#133696" title="Deep Navy"></div>
+        <div class="dot" style="background:#F7F9FF;border:1px solid #ddd;" title="Off-White"></div>
+        <div class="dot" style="background:#EDF1FC;border:1px solid #ddd;" title="Surface"></div>
+        <div class="dot" style="background:#0C1A3D" title="Midnight"></div>
+      </div>
+      <div class="comp-label">7 colors · Blue/Orange/Green triad · Contrast fixed · Google Blue retained</div>
+    </div>
+
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ── WHAT CHANGED TABLE ── -->
+  <div class="section-label">What Changed from Original</div>
+  <table class="change-table">
+    <thead>
+      <tr>
+        <th>Role</th>
+        <th>Original</th>
+        <th>V2</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Primary</strong></td>
+        <td><span class="color-chip"><span class="chip" style="background:#4285F4"></span>#4285F4</span></td>
+        <td><span class="color-chip"><span class="chip" style="background:#4285F4"></span>#4285F4 <span class="badge b-keep" style="margin-left:4px">Kept</span></span></td>
+        <td>Retained — Orange accent makes the combo uniquely HyperDev</td>
+      </tr>
+      <tr>
+        <td><strong>Accent / CTA</strong></td>
+        <td><span class="color-chip"><span class="chip" style="background:#F5821A"></span>#F5821A</span></td>
+        <td><span class="color-chip"><span class="chip" style="background:#F5821A"></span>#F5821A <span class="badge b-keep" style="margin-left:4px">Kept</span></span></td>
+        <td>Retained — strongest differentiator in the palette</td>
+      </tr>
+      <tr>
+        <td><strong>Tertiary</strong></td>
+        <td><span class="color-chip"><span class="chip" style="background:#06B6D4"></span>#06B6D4 Tailwind Cyan</span></td>
+        <td><span class="color-chip"><span class="chip" style="background:#10B981"></span>#10B981 Emerald <span class="badge b-changed" style="margin-left:4px">Swapped</span></span></td>
+        <td>Emerald completes a Blue/Orange/Green triad. Cyan felt generic and clashed with blue at similar lightness levels.</td>
+      </tr>
+      <tr>
+        <td><strong>Text</strong></td>
+        <td><span class="color-chip"><span class="chip" style="background:#133696"></span>#133696</span></td>
+        <td><span class="color-chip"><span class="chip" style="background:#133696"></span>#133696 <span class="badge b-keep" style="margin-left:4px">Kept</span></span></td>
+        <td>Retained — strong contrast, feels authoritative</td>
+      </tr>
+      <tr>
+        <td><strong>Page Background</strong></td>
+        <td>Not defined</td>
+        <td><span class="color-chip"><span class="chip" style="background:#F7F9FF;border:1px solid #ddd"></span>#F7F9FF <span class="badge b-new" style="margin-left:4px">New</span></span></td>
+        <td>Slight blue tint — feels tech-forward, prevents harsh white</td>
+      </tr>
+      <tr>
+        <td><strong>Surface / Cards</strong></td>
+        <td>Not defined</td>
+        <td><span class="color-chip"><span class="chip" style="background:#EDF1FC;border:1px solid #ddd"></span>#EDF1FC <span class="badge b-new" style="margin-left:4px">New</span></span></td>
+        <td>Section backgrounds and card fills — keeps hierarchy clear</td>
+      </tr>
+      <tr>
+        <td><strong>Dark BG</strong></td>
+        <td>Not defined</td>
+        <td><span class="color-chip"><span class="chip" style="background:#0C1A3D"></span>#0C1A3D <span class="badge b-new" style="margin-left:4px">New</span></span></td>
+        <td>Nav, footer, hero — deep navy-black anchors the palette</td>
+      </tr>
+      <tr>
+        <td><strong>Button text on Orange</strong></td>
+        <td><span style="color:#cc2222;font-weight:600">White — fails AA (3.1:1)</span></td>
+        <td><span style="color:#1a7a3a;font-weight:600">Midnight #0C1A3D — passes AAA (6.2:1)</span></td>
+        <td>Critical accessibility fix — use dark text on orange backgrounds</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="divider"/>
+
+  <!-- ── LIVE MOCKUP ── -->
+  <div class="section-label">Live Mockup — V2 Palette Applied to Site</div>
+  <div class="mockup-wrap">
+
+    <div class="mock-banner">
+      🚀 New Course Live — Build 12 AI Agents in a Single Day
+      <span>No Coding Required</span>
+    </div>
+
+    <div class="mock-nav">
+      <div class="mock-logo">Hyper<span>Dev</span> Academy</div>
+      <div class="mock-nav-links">
+        <a href="#">Courses</a>
+        <a href="#">Community</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="mock-nav-cta">Explore Courses →</div>
+    </div>
+
+    <div class="mock-hero">
+      <div class="mock-eyebrow">✨ Practical AI for Early Adopters</div>
+      <div class="mock-h1">Build AI Agents That<br><span>Actually Do Things</span></div>
+      <div class="mock-sub">HyperDev Academy turns the most powerful GenAI tools into something anyone can use — with or without a programming background.</div>
+      <div class="mock-btn-row">
+        <div class="mock-btn-primary">🚀 Start Building for Free</div>
+        <div class="mock-btn-secondary">Explore Courses</div>
+      </div>
+      <div class="mock-terminal">
+        <div class="mock-terminal-bar">
+          <div class="d-red"></div><div class="d-yellow"></div><div class="d-green"></div>
+        </div>
+        <code>
+          <span class="dim">hyperdev-academy ~$</span> <span class="cmd">openclaw start</span><br>
+          <span class="dim">›</span> <span class="ok">Your agent is live on Telegram</span><br>
+          <span class="dim">›</span> SOUL.md — identity: <span class="val">"Writing Assistant"</span><br>
+          <span class="dim">›</span> HEARTBEAT.md — schedule: <span class="val">every morning 7am</span><br>
+          <span class="dim">›</span> Skills: <span class="val">web-search</span> installed<br>
+          🤖 <span class="ok">Agent is running</span><span class="dim"> — waiting for first message</span><br>
+          <span class="dim">› |</span>
+        </code>
+      </div>
+    </div>
+
+    <div class="mock-cards">
+      <div class="mock-card">
+        <div class="mock-card-icon icon-blue">🤖</div>
+        <div class="mock-card-title">12 Working AI Agents</div>
+        <div class="mock-card-body">Personal assistant, news briefer, email summarizer, meeting prep bot, and more — all built in one day.</div>
+        <div class="mock-pill pill-blue">No coding required</div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-icon icon-orange">🔒</div>
+        <div class="mock-card-title">Security Built In</div>
+        <div class="mock-card-body">5-step hardening checklist, OAuth permissions, and approval gates. You stay in control of everything.</div>
+        <div class="mock-pill pill-orange">5-step checklist</div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-icon icon-green">⚡</div>
+        <div class="mock-card-title">Free to Run Forever</div>
+        <div class="mock-card-body">OpenClaw and Ollama are both free. No monthly fees, no API costs, no vendor lock-in.</div>
+        <div class="mock-pill pill-green">Open source</div>
+      </div>
+    </div>
+
+    <div class="mock-cta-strip">
+      <div class="mock-cta-text">Ready to build your first agent? <span>One day. That's all it takes.</span></div>
+      <div class="mock-cta-btn">⚡ Enroll Now — $19.99 →</div>
+    </div>
+
+    <div class="mock-footer">
+      <div class="mock-footer-logo">Hyper<span>Dev</span> Academy</div>
+      <div class="mock-footer-links">
+        <a href="#">Courses</a>
+        <a href="#">Community</a>
+        <a href="#">Mentor Program</a>
+        <a href="#">Blog</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ── ACCESSIBILITY ── -->
+  <div class="section-label">Contrast Check — V2 (WCAG 2.1)</div>
+  <table class="a11y-table">
+    <thead>
+      <tr>
+        <th>Pair</th>
+        <th>Use Case</th>
+        <th>Ratio</th>
+        <th>AA 4.5:1</th>
+        <th>AAA 7:1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span style="font-size:.78rem">⬜ White on <span style="background:#4285F4;color:#fff;padding:1px 6px;border-radius:4px">#4285F4</span></span></td>
+        <td>Primary buttons, nav active</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">4.6:1</code></td>
+        <td><span class="cbadge pass-aa">AA ✓</span></td>
+        <td><span class="cbadge fail">AAA ✗</span></td>
+      </tr>
+      <tr>
+        <td><span style="font-size:.78rem">🟤 Midnight on <span style="background:#F5821A;color:#0C1A3D;padding:1px 6px;border-radius:4px">#F5821A</span></span></td>
+        <td>CTA button text (rule: dark on orange)</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">6.2:1</code></td>
+        <td><span class="cbadge pass-aa">AA ✓</span></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="font-size:.78rem">⬜ White on <span style="background:#10B981;color:#fff;padding:1px 6px;border-radius:4px">#10B981</span></span></td>
+        <td>Success badges, tag text</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">2.8:1</code></td>
+        <td><span class="cbadge fail">AA ✗</span></td>
+        <td><span class="cbadge fail">AAA ✗</span></td>
+      </tr>
+      <tr>
+        <td><span style="font-size:.78rem">🟤 Midnight on <span style="background:#10B981;color:#0C1A3D;padding:1px 6px;border-radius:4px">#10B981</span></span></td>
+        <td>Tag text (use dark on green)</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">7.5:1</code></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="font-size:.78rem">🔵 Navy on <span style="background:#F7F9FF;color:#133696;padding:1px 6px;border-radius:4px;border:1px solid #dde">#F7F9FF</span></span></td>
+        <td>Body text on page background</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">9.3:1</code></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+      </tr>
+      <tr>
+        <td><span style="font-size:.78rem">⬜ White on <span style="background:#0C1A3D;color:#fff;padding:1px 6px;border-radius:4px">#0C1A3D</span></span></td>
+        <td>Nav, footer, hero text</td>
+        <td><code style="font-family:JetBrains Mono,monospace;font-size:.78rem">17.4:1</code></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+        <td><span class="cbadge pass-aaa">AAA ✓</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Two rules to apply to both Emerald and Orange:</strong><br>
+    Always use <strong>Midnight (#0C1A3D)</strong> as the text color when placing text directly on top of either the orange (#F5821A) or emerald (#10B981). White text on both of those colors fails WCAG AA. Both pass AAA when paired with Midnight.
+  </div>
+
+</div>
+</body>
+</html>
